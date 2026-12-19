@@ -1,1 +1,32 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تخته‌نرد آنلاین</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header><div><span class="eyebrow">بازی آنلاین دونفره</span><h1>تخته‌نرد</h1></div><div class="live"><i></i> آنلاین</div></header>
+  <section class="lobby" id="lobby">
+    <label>اسم بازیکن<input id="playerName" maxlength="18" placeholder="مثلاً یزدان"></label>
+    <div class="actions"><button id="createBtn">ساخت اتاق خصوصی</button></div>
+    <div class="join"><input id="roomCode" maxlength="5" placeholder="کد اتاق"><button class="secondary" id="joinBtn">ورود به اتاق</button></div>
+    <p class="hint">یک نفر اتاق می‌سازد و کد پنج‌حرفی را برای دوستش می‌فرستد.</p>
+  </section>
+  <section class="game hidden" id="game">
+    <div class="roombar"><div>کد اتاق: <b id="codeLabel">-----</b></div><button class="secondary small" id="copyBtn">کپی کد</button></div>
+    <div class="players"><div class="player active" id="p1">⚪ بازیکن ۱</div><div class="player" id="p2">⚫ بازیکن ۲</div></div>
+    <div class="board-wrap">
+      <div class="board">
+        <div class="half top" id="top"></div><div class="bar"><span>BAR</span></div><div class="half bottom" id="bottom"></div>
+      </div>
+    </div>
+    <div class="controls"><div class="dice" id="dice">🎲 <span>—</span> <span>—</span></div><button id="rollBtn">ریختن تاس</button><button class="secondary" id="passBtn">پایان نوبت</button></div>
+    <p id="status" class="status">منتظر بازیکن دوم...</p>
+    <p class="hint">این نسخه، زیرساخت اتاق آنلاین و تاس را دارد؛ حرکت قانونی مهره‌ها و قوانین کامل هنوز در حال تکمیل است.</p>
+  </section>
+  <div id="toast" role="status"></div>
+  <footer>نسخه آزمایشی • ساخته‌شده برای بازی با دوستان</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
